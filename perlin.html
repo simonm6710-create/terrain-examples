@@ -20,13 +20,13 @@
     <h2>Example 1</h2>
     <hr>
     <p style="white-space: pre;">
-    from noise import pnoise2 (1)<br>
-    grid = {} (2)<br>
-    scale = 5 (3)<br>
-    seed = random.randint(0, 255) (4)<br>
-    for x in range(10): (5)<br>
-    &Tab;for y in range(10):<br>
-    &Tab;&Tab;grid[(x, y)] = pnoise2(x/scale, y/scale, base=seed) (6)<br>
+    from noise import pnoise2 (1)
+    grid = {} (2)
+    scale = 5 (3)
+    seed = random.randint(0, 255) (4)
+    for x in range(10): (5)
+    &Tab;for y in range(10):
+    &Tab;&Tab;grid[(x, y)] = pnoise2(x/scale, y/scale, base=seed) (6)
     </p>
     <hr>
     <p>In this example, 10x10 grid is set up with a bunch of height values. At the start, we import the perlin noise function from the noise module (1), then set up a grid (2). The reason I'm using a dictionary for this example instead of a list of lists or just a list is because it has an extreemly fast lookup time, and I can just call the position that I want to get. Next, I set the scale of the perlin noise, (3) which basically controls how zoomed in or out the noies is. After that, I declared the seed, which is a parameter that controls the noise and gives it a repeatable setting.(4) I then looped through the grid (5) and assigned perlin noise values to each of the coordinate points on the grid.(6)</p>
