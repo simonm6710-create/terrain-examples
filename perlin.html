@@ -49,6 +49,37 @@ for x in range(10):
     <hr>
     <p>In this example, I combined multiple layers of noise to create more realistic terrain. I started out the same, but added three different scale values (1) that increase by x2 every time. For the loop, it is relatively the same, but I used the new scale values (2) to create three different layers of noise that are then added up and divided by 1.75 for normalization.(3)</p>
     <hr>
+    <h2>Rendering</h2>
+    <p>Drawing perlin noise is the easiest out of all the methods of terrain generation. All you have to do is render each point one at a time. I will be using Pygame for my example in rendering. For 3D rendering, other modules like Ursina and Panda3D would be better.</p>
+    <hr>
+    <h2>Example 1</h2>
+    <div>
+      <p style="white-space: pre;">import sys (1)
+import pygame (2)
+from pygame.locals import * (3)
+pygame.init() (4)
+
+WIDTH = 800
+HEIGHT = 600
+TITLE = 'Perlin noise example'
+window = pygame.display.set_mode((WIDTH, HEIGHT)) (5)
+pygame.display.set_caption(TITLE)
+
+grid = get_perlin() # Our perlin noise code from earlier (6)
+while True:
+  window.fill((0, 0, 0)) (7)
+  for event in pygame.event.get(): (8)
+    if event.type == QUIT: (9)
+      pygame.quit()
+      sys.exit()
+  for pos, v in grid.items(): (10)
+    v1 = (v+1)/2 (11)
+    window.set_at(pos, (v1*255, v1*255, v1*255)) (12)
+  pygame.display.update() (13)</p>
+    </div>
+    <hr>
+    <p>All this program does is render our grid (of any size) that we generated to the window. It starts out by importing sys (1), which is the module that allows us to terminate the program from within, and pygame (2), which allows us to display stuff to a window. Next, it imports everything from pygame.locals (3), which is how we can access the QUIT constant, along with all other constants within pygame. Next, we initialize pygame (4) so that we can create a window. The code defines some variables for the width, height, and title of the screen, then creates the window (5). After running the code from earlier to get our grid (6), the code enters the main loop, which consists of filling the screen (7), looping through the system events (8), and checking if the user pressed the X button (9). The code then loops through the grid (10), normalizes the values between 0 and 1 (11), and sets the pixel on the screen that corresponds to the position in the grid to the brightness of the noise value (12). Then, the iteration of the loop is finished with pygame.display.update(), which refreshes the screen and allows us to see the noise (13).</p>
+    <hr>
     <a href="https://en.wikipedia.org/wiki/Perlin_noise">For more details, go here</a>
   </main>
 </body>
