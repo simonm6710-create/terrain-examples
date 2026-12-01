@@ -19,33 +19,36 @@
     <p>To use perlin noise in Python, you need to first find a module that has perlin noise. The module I will be using for the examples is called "noise."</p>
     <h2>Example 1</h2>
     <hr>
-    <p style="white-space: pre;">
-    from noise import pnoise2 (1)
-    grid = {} (2)
-    scale = 5 (3)
-    seed = random.randint(0, 255) (4)
-    for x in range(10): (5)
-      for y in range(10):
-        grid[(x, y)] = pnoise2(x/scale, y/scale, base=seed) (6)
-    </p>
+    <div>
+      <p style="white-space: pre;">
+from noise import pnoise2 (1)
+grid = {} (2)
+scale = 5 (3)
+seed = random.randint(0, 255) (4)
+for x in range(10): (5)
+  for y in range(10):
+    grid[(x, y)] = pnoise2(x/scale, y/scale, base=seed) (6)
+      </p>
+    </div>
     <hr>
     <p>In this example, 10x10 grid is set up with a bunch of height values. At the start, we import the perlin noise function from the noise module (1), then set up a grid (2). The reason I'm using a dictionary for this example instead of a list of lists or just a list is because it has an extreemly fast lookup time, and I can just call the position that I want to get. Next, I set the scale of the perlin noise, (3) which basically controls how zoomed in or out the noies is. After that, I declared the seed, which is a parameter that controls the noise and gives it a repeatable setting.(4) I then looped through the grid (5) and assigned perlin noise values to each of the coordinate points on the grid.(6)</p>
     <h2>Example 2</h2>
     <hr>
-    <p style="white-space: pre;">
-    from noise import pnoise2
-    grid = {}
-    scale = 5 (1)
-    scale2 = 10
-    scale3 = 20
-    seed = random.randint(0, 255)
-    for x in range(10):
-      for y in range(10):
-        n1 = pnoise2(x/scale, y/scale, base=seed) (2)
-        n2 = pnoise2(x/scale2, y/scale2, base=seed)*0.5
-        n3 = pnoise2(x/scale3, y/scale3, base=seed)*0.25
-        grid[(x, y)] = (n1+n2+n3)/1.75 (3)
-    </p>
+    <div>
+      <p style="white-space: pre;">
+from noise import pnoise2
+grid = {}
+scale = 5 (1)
+scale2 = 10
+scale3 = 20
+seed = random.randint(0, 255)
+for x in range(10):
+  for y in range(10):
+    n1 = pnoise2(x/scale, y/scale, base=seed) (2)
+    n2 = pnoise2(x/scale2, y/scale2, base=seed)*0.5
+    n3 = pnoise2(x/scale3, y/scale3, base=seed)*0.25
+    grid[(x, y)] = (n1+n2+n3)/1.75 (3)</p>
+    </div>
     <hr>
     <p>In this example, I combined multiple layers of noise to create more realistic terrain. I started out the same, but added three different scale values (1) that increase by x2 every time. For the loop, it is relatively the same, but I used the new scale values (2) to create three different layers of noise that are then added up and divided by 1.75 for normalization.(3)</p>
     <hr>
