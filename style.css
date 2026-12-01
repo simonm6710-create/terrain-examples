@@ -42,3 +42,10 @@ nav a {
 header {
   text-align: left;
 }
+
+div {
+  border: 2px solid #ffffff;
+  background-color: #323442;
+  padding: 20px;
+  margin: 20px;
+}
