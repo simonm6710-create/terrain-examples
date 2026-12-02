@@ -35,16 +35,54 @@
     <div>
       <p style="white-space: pre;">import random
 grid = {(0, 0): 3}
+def get_entropy(pos):
+    neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
+    options = [0, 1, 2, 3]
+    avalible = [0, 1, 2, 3]
+    for n in neighbors:
+        if n in grid.keys():
+            b = a.copy()
+            for a in avalible:
+                if a not in rules[grid[n]] and a in b:
+                    b.pop(b.index(a))
+            a = b.copy()
+    if avalible == []:
+        return 0
+    else:
+        return len(avalible)
+def avalible(pos, rules):
+    neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
+    options = [0, 1, 2, 3]
+    avalible = [0, 1, 2, 3]
+    for n in neighbors:
+        if n in grid.keys():
+            b = a.copy()
+            for a in avalible:
+                if a not in rules[grid[n]] and a in b:
+                    b.pop(b.index(a))
+            a = b.copy()
+    if avalible == []:
+        return []
+    else:
+        return avalible
 def next_tile(grid, rules):
     lowest = 1000
     lowest_p = (0, 0)
     for pos, ter in grid.items():
-        entropy = len(rules[ter])
+        entropy = get_entropy(pos)
         if entropy &lt; lowest:
             lowest = entropy
             lowest_p = pos
     if lowest != 1000:
-        grid[choice] = random.choice(rules[grid[lowest_p]])</p>
+        neighbors = [(lowest_p[0]+1, lowest_p[1]), (lowest_p[0]-1, lowest_p[1]), (lowest_p[0], lowest_p[1]+1), (lowest_p[0], lowest_p[1]-1)]
+        choices_p = []
+        choices_e = []
+        for n in neighbors:
+            if not n in grid.keys():
+                choices_p.append(n)
+                choices_e.append(get_entropy(n))
+        choice = choices_p[choices_e.index(min(choices_e))]
+        grid[choice] = random.choice(avalible(choice))</p>
     </div>
   </main>
 </body>
