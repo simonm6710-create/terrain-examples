@@ -21,7 +21,30 @@
     <p>This is where I'm going to define the ruleset that will be used in the rest of the code.</p>
     <hr>
     <div>
-      
+      <p style="white-space: pre;">rules = {
+    0: [1, 2],
+    1: [3, 0],
+    2: [0],
+    3: [1],
+  }</p>
+    </div>
+    <hr>
+    <p>In this example ruleset, 0 is grass, 1 is sand, 2 is forest, and 3 is water. This dictionary shows what each of the tiles can be next to when the tiles are placed. So, grass can be next to sand and forest, but not water; sand can be next to water and grass, but not forest; forest can be next to grass only; and water can only be next to sand. Next, I will create the empty grid and define the function that takes in a set of rules and a grid, then builds the next tile.</p>
+    <h2>Empty grid</h2>
+    <hr>
+    <div>
+      <p style="white-space: pre;">import random
+grid = {(0, 0): 3}
+def next_tile(grid, rules):
+    lowest = 1000
+    lowest_p = (0, 0)
+    for pos, ter in grid.items():
+        entropy = len(rules[ter])
+        if entropy &lt; lowest:
+            lowest = entropy
+            lowest_p = pos
+    if lowest != 1000:
+        grid[choice] = random.choice(rules[grid[lowest_p]])</p>
     </div>
   </main>
 </body>
