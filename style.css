@@ -18,6 +18,11 @@ p {
   color: white;
 }
 
+.small {
+  color: white;
+  font-size: 0.5rem;
+}
+
 hr {
   background-color: white;
 }
