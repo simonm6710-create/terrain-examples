@@ -80,7 +80,7 @@ while True:
     <hr>
     <p>All this program does is render our grid (of any size) that we generated to the window. It starts out by importing sys (1), which is the module that allows us to terminate the program from within, and pygame (2), which allows us to display stuff to a window. Next, it imports everything from pygame.locals (3), which is how we can access the QUIT constant, along with all other constants within pygame. Next, we initialize pygame (4) so that we can create a window. The code defines some variables for the width, height, and title of the screen, then creates the window (5). After running the code from earlier to get our grid (6), the code enters the main loop, which consists of filling the screen (7), looping through the system events (8), and checking if the user pressed the X button (9). The code then loops through the grid (10), normalizes the values between 0 and 1 (11), and sets the pixel on the screen that corresponds to the position in the grid to the brightness of the noise value (12). Then, the iteration of the loop is finished with pygame.display.update(), which refreshes the screen and allows us to see the noise (13).</p>
     <hr>
-    <a href="https://en.wikipedia.org/wiki/Perlin_noise">For more details, go here</a>
+    <a href="https://en.wikipedia.org/wiki/Perlin_noise"><p>For more details, go here</p></a>
   </main>
 </body>
 </html>
