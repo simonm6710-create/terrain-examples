@@ -34,42 +34,49 @@
     <hr>
     <div>
       <p style="white-space: pre;">import random
-def get_entropy(pos, rules):
+def get_entropy(pos, rules, grid):
     neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
     options = [0, 1, 2, 3]
-    avalible = [0, 1, 2, 3]
+    ava = [0, 1, 2, 3]
     for n in neighbors:
         if n in grid.keys():
-            b = a.copy()
-            for a in avalible:
+            b = ava.copy()
+            for a in ava:
                 if a not in rules[grid[n]] and a in b:
                     b.pop(b.index(a))
-            a = b.copy()
-    if avalible == []:
+            ava = b.copy()
+    if ava == []:
         return 0
     else:
-        return len(avalible)
-def avalible(pos, rules):
+        return len(ava)
+def avalible(pos, rules, grid):
     neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
     options = [0, 1, 2, 3]
-    avalible = [0, 1, 2, 3]
+    ava = [0, 1, 2, 3]
     for n in neighbors:
         if n in grid.keys():
-            b = a.copy()
-            for a in avalible:
+            b = ava.copy()
+            for a in ava:
                 if a not in rules[grid[n]] and a in b:
                     b.pop(b.index(a))
-            a = b.copy()
-    if avalible == []:
+            ava = b.copy()
+    if ava == []:
         return []
     else:
-        return avalible
+        return ava
+def surrounded(pos, grid):
+    neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
+    n2 = 4
+    for n in neighbors:
+        if not n in grid.keys():
+            n2 -= 1
+    return n2 == 4
 def next_tile(grid, rules):
     lowest = 1000
     lowest_p = (0, 0)
     for pos, ter in grid.items():
-        entropy = get_entropy(pos, rules)
-        if entropy &lt; lowest:
+        entropy = get_entropy(pos, rules, grid)
+        if entropy &lt; lowest and not surrounded(pos, grid):
             lowest = entropy
             lowest_p = pos
     if lowest != 1000:
@@ -79,9 +86,14 @@ def next_tile(grid, rules):
         for n in neighbors:
             if not n in grid.keys():
                 choices_p.append(n)
-                choices_e.append(get_entropy(n, rules))
+                choices_e.append(get_entropy(n, rules, grid))
+        if choices_e == []:
+            return grid
         choice = choices_p[choices_e.index(min(choices_e))]
-        grid[choice] = random.choice(avalible(choice))
+        if avalible(choice, rules, grid) != []:
+            grid[choice] = random.choice(avalible(choice, rules, grid))
+        else:
+            grid[choice] = random.choice([0, 1, 2, 3])
     return grid</p>
     </div>
     <hr>
