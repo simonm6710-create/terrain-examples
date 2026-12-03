@@ -14,6 +14,23 @@
   </nav>
   <main class="offset">
     <h1>Erosion Simulation</h1>
+    <p>Erosion simulation takes in Perlin Noise and transforms it into realistic mountains and valleys. This process is very slow, so most games and programs don't use it, but the result looks very realistic.</p>
+    <h2>How to use it</h2>
+    <h3>Creating the grid</h3>
+    <p>I'm going to start with creating the perlin noise grid, using the multi-layered noise function from the perlin noise page.</p>
+    <hr>
+    <div>
+      <p style="white-space: pre;">grid = get_grid(100, 100, seed=random.randint(0, 255))</p>
+    </div>
+    <p>Note: This function isn't really a function that I talked about, but I just made up the function part of it so that I wouldn't have to type everything again.</p>
+    <h2>Simulating Rain</h2>
+    <p>Next, I will simulate a drop of water hitting at some random point on the 100x100 grid, and flowing downhill.</p>
+    <hr>
+    <div>
+      <p style="white-space: pre;">def erode(grid):
+    return grid</p>
+    </div>
+    <hr>
   </main>
 </body>
 </html>
