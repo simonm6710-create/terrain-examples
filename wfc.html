@@ -34,7 +34,6 @@
     <hr>
     <div>
       <p style="white-space: pre;">import random
-grid = {(0, 0): 3}
 def get_entropy(pos, rules):
     neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
     options = [0, 1, 2, 3]
@@ -82,7 +81,8 @@ def next_tile(grid, rules):
                 choices_p.append(n)
                 choices_e.append(get_entropy(n, rules))
         choice = choices_p[choices_e.index(min(choices_e))]
-        grid[choice] = random.choice(avalible(choice))</p>
+        grid[choice] = random.choice(avalible(choice))
+    return grid</p>
     </div>
   </main>
 </body>
