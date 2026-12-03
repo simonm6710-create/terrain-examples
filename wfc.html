@@ -99,6 +99,7 @@ def next_tile(grid, rules):
     <hr>
     <h2>Displaying the grid</h2>
     <p>This is how to display the grid with Pygame.</p>
+    <hr>
     <div>
       <p style="white-space: pre;">import wfc
 import pygame
@@ -142,6 +143,15 @@ while True:
     <hr>
     <p>After running the code, it should look like this:</p>
     <img src="images/wfc ex.png" alt="an example of how wfc looks" style="width: 50%; height: auto">
+    <p>Of course, this doesn't quite look like it's supposed to. We want the biomes to be larger and more spread out, instead of what appears to be a checherboard. To do this, we need to weight the options for the next tile so that it is more likely switch to one of it's neighbors instead of a new tile.</p>
+    <h2>Weighted Tiles</h2>
+    <hr>
+    <div>
+    </div>
+    <hr>
+    <p>After running the newly updated code, the output should look something like this:</p>
+    <p></p>
+    <p>Now that we have working code, it is time that I explain what's going on behind the scenes. We start, at the beginning of the code, with importing all the neccecary modules. I then defined a function called get_entropy(), which gets the number of possible tiles that the tile at "pos" could become. I then defined a function called avalible(), which is the same thing as get_entropy, except for the fact that it returns the list of tile possibilities itself, instead of the length of the list. After avalible I defined surrounded(), which checks if the tile in the grid has four neighbors, and returns true or false based on that. Finally, I defined next_tile(), which simply uses all of the above functions together to figure out what the next tile to be placed is, and what it should evaluate to. I used this in the display code, which sets the grid to the output of next_tile(). The display code then draws all the squares on the grid and refreshes the screen.</p>
   </main>
 </body>
 </html>
