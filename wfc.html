@@ -30,12 +30,12 @@
     </div>
     <hr>
     <p>In this example ruleset, 0 is grass, 1 is sand, 2 is forest, and 3 is water. This dictionary shows what each of the tiles can be next to when the tiles are placed. So, grass can be next to sand and forest, but not water; sand can be next to water and grass, but not forest; forest can be next to grass only; and water can only be next to sand. Next, I will create the empty grid and define the function that takes in a set of rules and a grid, then builds the next tile.</p>
-    <h2>Empty grid</h2>
+    <h2>Filling the Grid</h2>
     <hr>
     <div>
       <p style="white-space: pre;">import random
 grid = {(0, 0): 3}
-def get_entropy(pos):
+def get_entropy(pos, rules):
     neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
     options = [0, 1, 2, 3]
     avalible = [0, 1, 2, 3]
@@ -69,7 +69,7 @@ def next_tile(grid, rules):
     lowest = 1000
     lowest_p = (0, 0)
     for pos, ter in grid.items():
-        entropy = get_entropy(pos)
+        entropy = get_entropy(pos, rules)
         if entropy &lt; lowest:
             lowest = entropy
             lowest_p = pos
@@ -80,7 +80,7 @@ def next_tile(grid, rules):
         for n in neighbors:
             if not n in grid.keys():
                 choices_p.append(n)
-                choices_e.append(get_entropy(n))
+                choices_e.append(get_entropy(n, rules))
         choice = choices_p[choices_e.index(min(choices_e))]
         grid[choice] = random.choice(avalible(choice))</p>
     </div>
