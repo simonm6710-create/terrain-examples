@@ -32,6 +32,18 @@
     return grid</p>
     </div>
     <hr>
+    <p>Now, we will simulate this a bunch of times.</p>
+    <h2>The loop</h2>
+    <hr>
+    <div>
+      <p style="white-space: pre;">def simulate(steps):
+    grid = get_grid(100, 100, seed=random.randint(0, 255))
+    for i in range(steps):
+        grid = erode(grid)
+    return grid
+    </div>
+    <hr>
+    <p>Here, we simulate erosion for "steps" iterations, then return the grid. Rendering the grid doesn't look that good in 2D, so I will not show any rendering code, as 3D rendering is not in my skillset. That is all, though I have some images of the final result in 2D, and one that I exported to blender to render in 3D.</p>
   </main>
 </body>
 </html>
