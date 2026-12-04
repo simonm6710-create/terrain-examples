@@ -28,8 +28,41 @@
     <p>Next, I will simulate a drop of water hitting at some random point on the 100x100 grid, and flowing downhill.</p>
     <hr>
     <div>
-      <p style="white-space: pre;">def erode(grid):
-    return grid</p>
+      <p style="white-space: pre;">def erode(terrain, droplets=30):
+  max_idx = GRID_SIZE - 2
+  for _ in range(droplets):
+    x = random.randint(1, max_idx)
+    y = random.randint(1, max_idx)
+    sediment = 0.0
+    for _ in range(60):
+      idx = x * GRID_SIZE + y
+      curr_h = terrain[idx]
+      n_left = terrain[idx - GRID_SIZE]
+      n_right = terrain[idx + GRID_SIZE]
+      n_down = terrain[idx - 1]
+      n_up = terrain[idx + 1]
+
+      min_h = curr_h
+      nx, ny = x, y
+      if n_left &lt; min_h:
+        min_h, nx, ny = n_left, x - 1, y
+      if n_right &lt; min_h:
+        min_h, nx, ny = n_right, x + 1, y
+      if n_down &lt; min_h:
+        min_h, nx, ny = n_down, x, y - 1
+      if n_up &lt; min_h:
+        min_h, nx, ny = n_up, x, y + 1
+
+      if nx == x and ny == y:
+        terrain[idx] += sediment
+        break
+
+      delta = min((1.0 - sediment) * 0.5, 0.25)
+      terrain[idx] -= delta
+      sediment += delta
+      x, y = nx, ny
+      if x &lt;= 0 or x &gt;= GRID_SIZE - 1 or y &lt;= 0 or y &gt;= GRID_SIZE - 1:
+        break</p>
     </div>
     <hr>
     <p>Now, we will simulate this a bunch of times.</p>
@@ -40,10 +73,10 @@
     grid = get_grid(100, 100, seed=random.randint(0, 255))
     for i in range(steps):
         grid = erode(grid)
-    return grid
+    return grid</p>
     </div>
     <hr>
-    <p>Here, we simulate erosion for "steps" iterations, then return the grid. Rendering the grid doesn't look that good in 2D, so I will not show any rendering code, as 3D rendering is not in my skillset. That is all, though I have some images of the final result in 2D, and one that I exported to blender to render in 3D.</p>
+    <p>Here, we simulate erosion for "steps" iterations, then return the grid. Rendering the grid doesn't look that good in 2D, so I will not show any rendering code, as 3D rendering is not in my skillset. That is all, though I have some images of the map that I exported to blender to render in 3D.</p>
   </main>
 </body>
 </html>
