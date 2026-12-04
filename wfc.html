@@ -242,6 +242,7 @@ def next_tile(grid, rules):
     <hr>
     <p>After running the newly updated code, the output should look something like this:</p>
     <img src="images/wfc ex 2.png" alt="a better example of wfc" style="width: 50%; height: auto;">
+    <p class="small">I created this image</p>
     <p>Now that we have working code, it is time that I explain what's going on behind the scenes. We start, at the beginning of the code, with importing all the neccecary modules. I then defined a function called get_entropy(), which gets the number of possible tiles that the tile at "pos" could become. I then defined a function called avalible(), which is the same thing as get_entropy, except for the fact that it returns the list of tile possibilities itself, instead of the length of the list. After avalible I defined surrounded(), which checks if the tile in the grid has four neighbors, and returns true or false based on that. Finally, I defined next_tile(), which simply uses all of the above functions together to figure out what the next tile to be placed is, and what it should evaluate to. I used this in the display code, which sets the grid to the output of next_tile(). The display code then draws all the squares on the grid and refreshes the screen.</p>
   </main>
 </body>
