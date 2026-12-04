@@ -148,10 +148,100 @@ while True:
     <h2>Weighted Tiles</h2>
     <hr>
     <div>
+      <p style="white-space: pre;">import random
+def get_entropy(pos, rules, grid):
+    neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
+    options = [0, 1, 2, 3]
+    ava = [0, 1, 2, 3]
+    for n in neighbors:
+        if n in grid.keys():
+            b = ava.copy()
+            for a in ava:
+                if a not in rules[grid[n]] and a in b:
+                    b.pop(b.index(a))
+            ava = b.copy()
+    if ava == []:
+        return 0
+    else:
+        return len(ava)
+def avalible(pos, rules, grid):
+    neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
+    options = [0, 1, 2, 3]
+    ava = [0, 1, 2, 3]
+    for n in neighbors:
+        if n in grid.keys():
+            b = ava.copy()
+            for a in ava:
+                if a not in rules[grid[n]] and a in b:
+                    b.pop(b.index(a))
+            ava = b.copy()
+    if ava == []:
+        return []
+    else:
+        return ava
+def surrounded(pos, grid):
+    neighbors = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
+    n2 = 4
+    for n in neighbors:
+        if not n in grid.keys():
+            n2 -= 1
+    return n2 == 4
+def get_neighbors(grid, pos):
+    n1 = [(pos[0]+1, pos[1]), (pos[0]-1, pos[1]), (pos[0], pos[1]+1), (pos[0], pos[1]-1)]
+    n2 = {
+        '0': 0,
+        '1': 0,
+        '2': 0,
+        '3': 0,
+    }
+    for n in n1:
+        if n in grid.keys():
+            n2[str(grid[n])] += 1
+    return n2
+def next_tile(grid, rules):
+    lowest = 1000
+    lowest_p = (0, 0)
+    for pos, ter in grid.items():
+        entropy = get_entropy(pos, rules, grid)
+        if entropy &lt; lowest and not surrounded(pos, grid):
+            lowest = entropy
+            lowest_p = pos
+    if lowest != 1000:
+        neighbors = [(lowest_p[0]+1, lowest_p[1]), (lowest_p[0]-1, lowest_p[1]), (lowest_p[0], lowest_p[1]+1), (lowest_p[0], lowest_p[1]-1)]
+        choices_p = []
+        choices_e = []
+        for n in neighbors:
+            if not n in grid.keys():
+                choices_p.append(n)
+                choices_e.append(get_entropy(n, rules, grid))
+        if choices_e == []:
+            return grid
+        choice = choices_p[choices_e.index(min(choices_e))]
+        neighbors = get_neighbors(grid, choice)
+        chances = [
+            neighbors['0'],
+            neighbors['1'],
+            neighbors['2'],
+            neighbors['3'],
+        ]
+        for i in range(len(chances)):
+            if i in avalible(choice, rules, grid):
+                if i == grid[lowest_p]:
+                    chances[i] += 4
+                else:
+                    chances[i] += 1
+            else:
+                chances[i] = 0
+        nch = [i for i in chances if i > 0]
+        if nch == []:
+            return grid
+        c = random.choices(avalible(choice, rules, grid), weights=nch, k=1)[0]
+        grid[choice] = c
+    return grid</p>
     </div>
     <hr>
     <p>After running the newly updated code, the output should look something like this:</p>
-    <p></p>
+    <img src="images/wfc ex 2.png" alt="a better example of wfc" style="width: 50%; height: auto;">
     <p>Now that we have working code, it is time that I explain what's going on behind the scenes. We start, at the beginning of the code, with importing all the neccecary modules. I then defined a function called get_entropy(), which gets the number of possible tiles that the tile at "pos" could become. I then defined a function called avalible(), which is the same thing as get_entropy, except for the fact that it returns the list of tile possibilities itself, instead of the length of the list. After avalible I defined surrounded(), which checks if the tile in the grid has four neighbors, and returns true or false based on that. Finally, I defined next_tile(), which simply uses all of the above functions together to figure out what the next tile to be placed is, and what it should evaluate to. I used this in the display code, which sets the grid to the output of next_tile(). The display code then draws all the squares on the grid and refreshes the screen.</p>
   </main>
 </body>
